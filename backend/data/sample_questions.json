@@ -1,0 +1,86 @@
+[
+  {
+    "id": 1,
+    "dimension": "专业能力",
+    "topic": "接口设计",
+    "question_text": "客户端重试创建订单接口时，你会怎样避免生成重复订单？",
+    "answer_text": "用幂等键识别同一次操作，通过唯一约束或事务处理并发，并让重复请求得到一致结果。",
+    "reference_points": [
+      "幂等键及其有效范围",
+      "数据库唯一约束或事务",
+      "重复请求返回原结果"
+    ],
+    "difficulty": "medium",
+    "source": "sample"
+  },
+  {
+    "id": 2,
+    "dimension": "专业能力",
+    "topic": "可观测性",
+    "question_text": "如果接口的平均延迟很低，但有用户经常觉得慢，你会先看哪些数据？",
+    "answer_text": "先对比延迟分布和 P95、P99，再按接口和依赖拆分，检查错误率和异常请求的链路。",
+    "reference_points": [
+      "关注尾延迟",
+      "按接口或依赖分组",
+      "结合链路与错误率定位"
+    ],
+    "difficulty": "medium",
+    "source": "sample"
+  },
+  {
+    "id": 3,
+    "dimension": "表达逻辑",
+    "topic": "方案沟通",
+    "question_text": "请用一分钟向非技术同事说明为什么需要给导入任务设置重试上限。",
+    "answer_text": "先给出结论，再说明无限重试带来的资源占用和恢复困难，最后描述超过上限后的处理方式。",
+    "reference_points": [
+      "结论先行",
+      "说明风险与代价",
+      "给出超限后的处理办法"
+    ],
+    "difficulty": "medium",
+    "source": "sample"
+  },
+  {
+    "id": 4,
+    "dimension": "表达逻辑",
+    "topic": "故障沟通",
+    "question_text": "假设本次发布需要回退，你会怎么向协作方说明当前情况？",
+    "answer_text": "先说明影响与当前状态，再说明回退原因、执行步骤和下一次同步时间。",
+    "reference_points": [
+      "说明影响范围",
+      "解释依据与下一步",
+      "给出下次同步时间"
+    ],
+    "difficulty": "medium",
+    "source": "sample"
+  },
+  {
+    "id": 5,
+    "dimension": "项目经验",
+    "topic": "验证改进",
+    "question_text": "挑一个你熟悉的项目，说明你如何验证一次性能优化是否有效。",
+    "answer_text": "说明原始问题、个人负责的改动、前后对比方法，以及是否存在副作用。",
+    "reference_points": [
+      "说明本人职责",
+      "用相同口径比较前后指标",
+      "解释副作用或局限"
+    ],
+    "difficulty": "medium",
+    "source": "sample"
+  },
+  {
+    "id": 6,
+    "dimension": "项目经验",
+    "topic": "协作取舍",
+    "question_text": "回忆一次交付时间有限的经历，你如何决定哪些功能先做？",
+    "answer_text": "交代约束和个人角色，说明优先级依据、沟通过程及最终结果。",
+    "reference_points": [
+      "说明现实约束",
+      "描述取舍和协作",
+      "用结果验证决定"
+    ],
+    "difficulty": "medium",
+    "source": "sample"
+  }
+]

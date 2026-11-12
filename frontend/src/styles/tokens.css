@@ -1,0 +1,40 @@
+:root {
+  --page-bg: #faf7f5;
+  --grad-panel: linear-gradient(150deg, #ede6f4 0%, #f2e4ec 34%, #f7e3da 66%, #fbe6ce 100%);
+  --surface: rgba(255, 255, 255, .62);
+  --surface-strong: rgba(255, 255, 255, .92);
+  --surface-flat: #fefeff;
+  --lilac-surface: #f7f3f8;
+  --ink: #2a2438;
+  --ink-72: rgba(42, 36, 56, .78);
+  --ink-58: rgba(42, 36, 56, .70);
+  --ink-40: rgba(42, 36, 56, .62);
+  --ink-24: rgba(42, 36, 56, .24);
+  --ink-hint: rgba(42, 36, 56, .56);
+  --line: rgba(42, 36, 56, .09);
+  --line-strong: rgba(42, 36, 56, .16);
+  --control-line: rgba(42, 36, 56, .30);
+
+  --action: #1f1b26;
+  --action-hover: #3a3347;
+  --accent: #6e5c9e;
+  --accent-soft: #8c7bb5;
+  --accent-wash: #efe9f8;
+  --focus: var(--accent);
+  --warn: #8a6a2f;
+  --warn-wash: #f7eedd;
+  --danger: #9a4448;
+  --danger-wash: #f8e9e9;
+
+  --r-card: 12px;
+  --r-panel: 10px;
+  --r-btn: 8px;
+  --r-input: 6px;
+  --r-pill: 999px;
+  --shadow-panel: 0 18px 40px -28px rgba(96, 74, 104, .45);
+  --shadow-card: 0 10px 26px -20px rgba(96, 74, 104, .40);
+
+  --font: 'Inter', ui-sans-serif, system-ui, -apple-system, 'PingFang SC',
+    'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  --ease-out: cubic-bezier(.22, .61, .36, 1);
+}

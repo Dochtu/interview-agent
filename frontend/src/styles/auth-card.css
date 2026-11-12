@@ -1,0 +1,54 @@
+/* 注册页沿用认证入口的白色卡片与紫杏配色。 */
+.card {
+  width: 100%;
+  max-width: 400px;
+  padding: 22px 26px 24px;
+  background: rgba(255, 255, 255, .97);
+  border: 1px solid #fff;
+  border-radius: 16px;
+  backdrop-filter: blur(22px);
+  box-shadow: 0 30px 64px -38px rgba(86, 64, 96, .42);
+}
+.auth-links {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  margin-bottom: 22px;
+  padding: 3px;
+  border-radius: var(--r-pill);
+  background: #f7f3f6;
+}
+.auth-links > * {
+  display: grid;
+  min-height: 32px;
+  place-items: center;
+  border-radius: var(--r-pill);
+  color: var(--ink-58);
+  font-size: 13px;
+}
+.auth-links > [aria-current] { color: var(--ink); background: #fff; box-shadow: var(--shadow-card); }
+.auth-links > a:hover { color: var(--accent); }
+.title { font-size: 19px; font-weight: 600; }
+.sub { margin-top: 6px; font-size: 12px; line-height: 1.6; color: var(--ink-72); }
+.form { display: grid; gap: 13px; margin-top: 20px; }
+.label { display: block; margin-bottom: 6px; font-size: 12px; color: var(--ink-72); }
+.input {
+  width: 100%;
+  min-height: 38px;
+  padding: 0 12px;
+  font-size: 13px;
+  background: #f7f3f6;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-input);
+}
+.input::placeholder { color: var(--ink-hint); }
+.input:focus { background: #fff; border-color: var(--focus); }
+.input.bad { border-color: var(--danger); }
+.err { display: block; margin-top: 5px; font-size: 12px; color: var(--danger); }
+.alert { padding: 8px 10px; color: var(--danger); background: var(--danger-wash); border-radius: var(--r-input); font-size: 12px; }
+.primary { min-height: 42px; margin-top: 4px; color: #fff; background: var(--action); border-radius: var(--r-btn); font-size: 13px; }
+.primary:hover:not(:disabled) { background: var(--action-hover); }
+.primary:disabled { opacity: .55; cursor: not-allowed; }
+.foot { margin-top: 18px; font-size: 12px; color: var(--ink-72); text-align: center; }
+.link { color: var(--accent); }
+.link:hover { text-decoration: underline; }

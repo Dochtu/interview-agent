@@ -1,0 +1,42 @@
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+
+# Local databases, documents, and generated data
+*.sqlite*
+*.db
+*.db-*
+*.sql
+uploads/
+qdrant_data/
+/backend/data/*
+!/backend/data/sample_questions.json
+/backend/_*.json
+/backend/tools.demo.py
+/deliverables/
+/docs/questions/
+/_publish/
+
+# Dependencies and build output
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+node_modules/
+dist/
+dist-ssr/
+coverage/
+*.log
+
+# Local tooling
+.idea/
+.vscode/
+.hallmark/
+.DS_Store
+Thumbs.db

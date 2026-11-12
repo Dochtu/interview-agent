@@ -1,0 +1,111 @@
+/*
+  基础重置：只做"消除浏览器默认行为的干扰"，不写任何具体页面样式。
+  页面样式进各自的 .vue 文件（用 scoped）。
+*/
+
+/* ① 盒模型：让 padding 不再撑大元素尺寸 */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+/* ② 高度基准：三处都要 100%，否则 height:100vh 的子元素会溢出 */
+html,
+body,
+#app {
+    height: 100%;
+}
+
+/* ③ 全局字体、颜色、背景 */
+body {
+    margin: 0;
+    font-family: var(--font);
+    color: var(--ink);
+    background: var(--page-bg);
+    line-height: 1.5;
+    /* 不加这行，滚动时渐变会跟着滚，底部露出白底 */
+    background-attachment: fixed;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+#app :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 3px;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+/* ④ 清除标题与段落的默认边距 */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+figure {
+    margin: 0;
+}
+
+/* ⑤ 链接去掉蓝色下划线，改成继承父级颜色 */
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* ⑥ 表单元素继承字体：浏览器默认给 button/input 单独字体，会不一致 */
+button,
+input,
+select,
+textarea {
+    font: inherit;
+    color: inherit;
+}
+
+/* 按钮去掉默认样式，后面用 BaseButton 统一控制 */
+button {
+    cursor: pointer;
+    border: none;
+    background: none;
+}
+
+/* ⑦ 列表去掉项目符号和默认缩进 */
+ul,
+ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+img,
+svg {
+    display: block;
+    max-width: 100%;
+}
+
+/* ⑧ 数字列对齐：表格里数字变化时列宽不抖动 */
+.tabular {
+    font-variant-numeric: tabular-nums;
+}
+
+/* ⑨ 尊重系统的"减少动效"设置 */
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+}

@@ -1,0 +1,17 @@
+/* 共享卡片与操作按钮 */
+.card { border-radius: var(--r-card); box-shadow: var(--shadow-panel); }
+.num { font-variant-numeric: tabular-nums; }
+
+.btn-pill, .btn-pill-solid {
+  min-height: 32px;
+  padding: 0 14px;
+  font-size: 12px;
+  font-weight: 550;
+  border-radius: var(--r-pill);
+  white-space: nowrap;
+}
+.btn-pill { color: var(--ink-72); background: var(--surface); border: 1px solid var(--line-strong); }
+.btn-pill:hover:not(:disabled) { background: var(--accent-wash); color: var(--accent); }
+.btn-pill-solid { color: var(--surface-flat); background: var(--action); }
+.btn-pill-solid:hover:not(:disabled) { background: var(--action-hover); }
+.btn-pill:disabled, .btn-pill-solid:disabled { opacity: .55; cursor: not-allowed; }
