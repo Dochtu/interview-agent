@@ -4,6 +4,14 @@
 
 **Vue 3 / Pinia · FastAPI · LangGraph · MySQL · Qdrant**
 
+## 界面预览
+
+以下为真实前端运行截图，题目、回答与评分均为合成演示数据。运行环境见[截图说明](docs/screenshots/README.md)。
+
+![模拟面试（演示数据）](docs/screenshots/02-interview.png)
+
+[岗位准备](docs/screenshots/01-start.png) · [复盘报告](docs/screenshots/03-report.png)
+
 ## 完整流程
 
 ```mermaid

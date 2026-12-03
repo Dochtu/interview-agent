@@ -1,0 +1,33 @@
+{
+  "captured_at": "2026-12-03T16:47:47+08:00",
+  "data_kind": "synthetic-demo",
+  "platform": "Vue / Vite development server, headless Chrome",
+  "viewport": "1440 × 1000",
+  "source_base_commit": "daad6c452e7e88c12f122bf85c23c22d7beac0b7",
+  "screenshots": [
+    {
+      "file": "01-start.png",
+      "label": "岗位准备",
+      "width": 1440,
+      "height": 1000,
+      "bytes": 138381,
+      "sha256": "ac18961c5babaaaee049360dfae57bbc0990f0f1bc8a47db8f330ed682347829"
+    },
+    {
+      "file": "02-interview.png",
+      "label": "模拟面试",
+      "width": 1440,
+      "height": 1000,
+      "bytes": 145230,
+      "sha256": "b6047af0f91680f32fa5af27aec28148a8a36b216b34804f18d5bb7d0497e648"
+    },
+    {
+      "file": "03-report.png",
+      "label": "复盘报告",
+      "width": 1440,
+      "height": 1000,
+      "bytes": 155476,
+      "sha256": "2162fdcf16f3e66e204f49a46d93fe888263f42abe14d976c48d03edd95c8054"
+    }
+  ]
+}
