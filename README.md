@@ -1,74 +1,74 @@
-# 面试 Agent
+# 面试 Agent · Interview Agent
 
-面试 Agent 是一个面向桌面浏览器的中文技术面试练习项目。候选人可以根据岗位描述和简历进行一问一答的模拟面试，完成后查看逐题评分与复盘。
+面向桌面浏览器的中文技术面试练习应用：输入岗位描述和简历要点，进行带追问与澄清的一问一答，结束后查看逐题评分和复盘建议。
 
-- **准备** · 填写岗位描述，上传简历或手动补充要点，查看岗位匹配分析。
-- **面试** · AI 技术面试官分段显示题干，根据上一轮回答追问。候选人可以请求澄清题意，澄清不占作答轮次。
-- **复盘** · 查看专业能力、表达逻辑和项目经验的评分、证据与练习建议。
-- **管理** · 管理员可以维护题库、查看会话和处理候选人反馈。
+**Vue 3 / Pinia · FastAPI · LangGraph · MySQL · Qdrant**
 
-## 项目结构
+## 完整流程
 
-| 路径 | 用途 |
+```mermaid
+flowchart LR
+    A[岗位与简历准备] --> B[计划与选题]
+    B --> C[作答或澄清]
+    C --> D[评分与证据]
+    D --> E{继续面试}
+    E -->|追问或换题| B
+    E -->|结束| F[复盘报告]
+```
+
+| 模块 | 能力 |
 | --- | --- |
-| `frontend/` | Vue、Pinia 和 Vite 构建的候选人端与管理端 |
-| `backend/app/api/` | FastAPI 接口、身份鉴权与会话状态 |
-| `backend/app/agent/` | LangGraph 出题编排、澄清、评分与报告 |
-| `backend/app/services/` | 模型、文档解析、嵌入和题库索引 |
-| `backend/tests/` | 面试规则、流式接口和题库回归测试 |
+| 面试准备 | 岗位描述、简历上传或手动填写、岗位匹配分析 |
+| 模拟面试 | 题干分段展示、跨轮追问、题意澄清、轮次与结束规则 |
+| 评分复盘 | 能力维度评分、回答证据、逐题记录与建议 |
+| 管理后台 | 题库维护、会话查看、用户及反馈管理 |
 
-MySQL 保存账号、会话、反馈和题库原始数据。Qdrant 是可重建的题库向量索引，由后台任务同步。流式接口逐段发送已经确认的题干。
+## 关键实现
+
+- **计划与出题编排**：[LangGraph](backend/app/agent/graph.py)结合覆盖维度、历史回答和候选动作决定检索、换题、追问或结束。
+- **题库索引**：MySQL 保存题库原始数据，Qdrant 作为可重建的向量索引；见[题库服务](backend/app/services/question_bank.py)。
+- **题干分段展示**：[前端流读取](frontend/src/api/sessions.js)解析服务端事件，支持取消与传输失败处理；展示的是已确认题干的分段传输。
+- **会话一致性**：[接口层](backend/app/api/sessions.py)与[操作串行化](backend/app/services/session_execution.py)处理会话操作；进程内锁的边界和单 worker 启动要求见[实现说明](docs/architecture.md)。
+- **回归测试**：[面试规则与接口](backend/tests/test_interview_guardrails.py)、[题库测试](backend/tests/test_question_bank.py)。
 
 ## 本地运行
 
-准备 Python 3.12、Node.js 24 和一个 MySQL 实例。先创建空数据库 `interview_agent`，并给本地开发账号授予该库所需的权限。
+准备 Python 3.12、Node.js 24、MySQL 和本地 Qdrant。复制 `backend/.env.example` 为 `backend/.env`，配置数据库、独立 JWT 密钥及模型服务；完整步骤见[开发与运行说明](docs/development.md)。
 
-### 后端
+在 `backend/` 安装依赖并完成配置后：
 
-在项目根目录运行以下 PowerShell 命令。
-
-```powershell
-Set-Location backend
-py -3.12 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-Copy-Item .env.example .env
+```sh
+python -m pip install -r requirements.txt
+python -m scripts.init_db
+python -m scripts.import_questions --migrate
+python -m uvicorn app.main:app --host 127.0.0.1 --port 8001
 ```
 
-编辑 `backend/.env`，填写数据库配置，并取消 `JWT_SECRET` 的注释后填入独立的随机密钥。可以在本机用以下命令生成，生成值只保存到本地配置或部署密钥存储。
+首次启动使用一个 API worker。另开终端，在 `frontend/` 执行：
 
-```powershell
-.\.venv\Scripts\python.exe -c "import secrets; print(secrets.token_urlsafe(32))"
-```
-
-体验完整出题流程时，填写 `LLM__PROVIDER=openai` 以及所选 OpenAI 兼容服务的 `LLM__BASE_URL`、`LLM__MODEL` 和 `LLM__API_KEY`。Mock 配置可用于部分逻辑测试。配置模板默认使用本地 Qdrant 和本地简历解析。首次启动只运行一个 API worker。
-
-```powershell
-.\.venv\Scripts\python.exe -m scripts.init_db
-.\.venv\Scripts\python.exe -m scripts.import_questions --migrate
-.\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8001
-```
-
-首次迁移会载入少量示例题。已有数据库的迁移和重建索引方式见[后端说明](backend/README.md)。
-
-### 前端
-
-另开终端，从项目根目录运行。
-
-```powershell
-Set-Location frontend
+```sh
 npm ci
 npm run dev
 ```
 
-在浏览器访问 `http://localhost:5173` 并注册候选人账号。Vite 会把 `/api` 转发到本机 `8001` 端口。管理员应由数据库维护者在确认账号归属后授予角色。项目未预置管理员账号或密码。
+浏览器访问 `http://localhost:5173`。管理员角色需由数据库维护者授予，仓库不提供预置管理员凭证。
 
 ## 验证
 
-在 `frontend/` 运行 `npm run build`。在 `backend/` 运行 `python -m unittest discover -s tests`。基础后端测试使用 SQLite 和模拟服务。若需要运行 MySQL 行锁测试，配置 `INTERVIEW_TEST_MYSQL_URL` 指向专用测试实例，测试会创建和清理临时数据库。
+```sh
+# frontend/
+npm run build
 
-## 数据与密钥
+# backend/
+python -m unittest discover -s tests
+```
 
-- 只提交源码、配置模板和合成示例数据。将真实简历、作答、反馈、数据库备份、题库私有数据、日志及 `.env` 留在受控环境。
-- 真实数据库和备份都可能含个人信息。限制访问、设置保留期限，并在分享日志或截图前清理个人信息与密钥。
-- 配置云端模型、向量嵌入或 MinerU 后，项目会向对应服务发送该功能所需的数据。处理真实简历和作答前，先确认数据使用权限和供应商的数据处理要求。
-- 对外部署时使用 HTTPS、独立密钥和最小权限数据库账号，并关闭调试模式。上面的命令用于本地开发。
+基础后端测试使用 SQLite 和模拟服务；MySQL 行锁场景需独立测试实例，配置方法见[后端说明](backend/README.md)。
+
+## 文档与数据
+
+- [系统与交互实现](docs/architecture.md)：数据流、分段传输、会话操作和源码入口。
+- [开发与运行说明](docs/development.md)：环境准备、初始化和密钥配置。
+- [后端说明](backend/README.md)：迁移与索引维护。
+
+真实简历、作答、反馈、数据库备份和 `.env` 不入库。配置外部模型、嵌入或文档解析服务后，相应功能会发送所需数据；演示使用合成资料。
